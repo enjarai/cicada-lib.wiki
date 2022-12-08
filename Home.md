@@ -28,7 +28,7 @@ To properly use CICADA, you'll want to understand how it assembles conversations
 
 Every mod can define specific conversation ids it wants to take part in, these should usually be prefixed with the modid of the mod that says the opening line, e.g. `"cicada:greetings"`. Mods will then define a list of lines they want to add to the conversation, every line having an order number and text.
 
-When the game boots, CICADA will collect all the lines from all the mods, and merge them into their appropriate conversations. The lines will then be sorted per conversation by the order number, *ascending*.
+When the game boots, CICADA will collect all the lines from available mods, and merge them into their appropriate conversations. The lines will then be sorted per conversation by the order number, *ascending*.
 
 A conversation can also be given a priority by any mod. Usually the mod that says the opening line should define the priority, but this can be overwritten by other mods incrementing the override number. (This will probably make more sense once you look at json format)
 
@@ -37,5 +37,7 @@ The priority of a conversation is the weight of that conversation in the general
 Both conversations and lines can be given conditions, see the [conditions](conditions) page for more info.
 
 ## Basic usage
+
+The two supported ways of adding to and creating conversations are to either create objects and register them using Java code, or via JSON. I'll be explaining JSON here as its the preferred and most versatile method.
 
 #TODO
